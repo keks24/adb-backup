@@ -1,6 +1,6 @@
 #!/bin/bash
 ############################################################################
-# Copyright 2025 Ramon Fischer                                             #
+# Copyright 2025-2026 Ramon Fischer                                        #
 #                                                                          #
 # Licensed under the Apache License, Version 2.0 (the "License");          #
 # you may not use this file except in compliance with the License.         #
@@ -127,33 +127,34 @@ available_processors=$(/usr/bin/nproc --all --ignore="${ignore_processor_count}"
 # global functions
 outputWarningError()
 {
+    # every output of this function should be redirected to "stderr"!
     local message="${1}"
     local message_type="${2}"
 
     case "${message_type}" in
         "warning")
             {
-                echo -e "${date_time_format@P}: \e[01;33m${adb_device_id}: ${message}\e[0m"
+                echo -e "${date_time_format@P}: \e[01;33m${adb_device_id}: ${message}\e[0m" >&2
                 # wait 1 ms for an ordered output, otherwise subshells may be
                 # executed in parallel.
                 /bin/sleep 0.001s
-            } > >(writeLogFile "error")
+            } 2> >(writeLogFile "error")
             ;;
 
         "error")
             {
-                echo -e "${date_time_format@P}: \e[01;31m${adb_device_id}: ${message}\e[0m"
+                echo -e "${date_time_format@P}: \e[01;31m${adb_device_id}: ${message}\e[0m" >&2
                 # wait 1 ms for an ordered output, otherwise subshells may be
                 # executed in parallel.
                 /bin/sleep 0.001s
-            } > >(writeLogFile "error")
+            } 2> >(writeLogFile "error")
             ;;
 
         *)
             {
                 # no coloured output
-                echo -e "${date_time_format@P}: ${adb_device_id}: ${message}"
-            } > >(writeLogFile "error")
+                echo -e "${date_time_format@P}: ${adb_device_id}: ${message}" >&2
+            } 2> >(writeLogFile "error")
     esac
 }
 
@@ -204,11 +205,28 @@ outputNewline()
 
 outputCurrentStep()
 {
-    local message="${*}"
+    # every output of this function should be redirected to "stdout"!
+    local function_name="${0}"
+    local message="${1}"
+    local message_type="${2}"
 
-    {
-        echo -e "${date_time_format@P}: \e[01;34m${adb_device_id}: ${message}\e[0m"
-    } > >(writeLogFile "log") 2> >(writeLogFile "error")
+    case "${message_type}" in
+        "normal")
+            {
+                echo -e "${date_time_format@P}: \e[01;34m${adb_device_id}: ${message}\e[0m"
+            } > >(writeLogFile "log")
+        ;;
+
+        "warning")
+            {
+                echo -e "${date_time_format@P}: \e[01;33m${adb_device_id}: ${message}\e[0m"
+            } > >(writeLogFile "log")
+        ;;
+
+        *)
+            outputWarningError "${function_name}: Wrong argument '${message_type}': Must be either 'normal' or 'warning'." "error"
+            kill -s SIGTERM "${SCRIPT_PID}"
+    esac
 }
 
 getPartitionList()
@@ -306,6 +324,7 @@ executeAdbCommand()
     local first_parameter="${3}"
     # optional
     local second_parameter="${4}"
+    local third_parameter="${5}"
 
     {
         # TODO: exit on error here
@@ -313,8 +332,12 @@ executeAdbCommand()
             -s "${device_id}" \
             "${command_type}" \
             "${first_parameter}" \
-            "${second_parameter}"
-    } > >(writeLogFile "log") 2> >(writeLogFile "error")
+            "${second_parameter}" \
+            "${third_parameter}"
+    # redirect the output of "adb" to "stdout"; default is "stderr".
+    # this will also cause error messages to be written to the "stdout"
+    # log file.
+    } > >(writeLogFile "log") 2>&1
 }
 
 deviceFileDirectoryExists()
@@ -395,8 +418,8 @@ saveSystemInformation()
             do
                 if deviceFileDirectoryExists "${decrypted_device_file}"
                 then
-                    outputCurrentStep "Saving directory: '${decrypted_device_file}' to '${backup_directory}/${decrypted_device_file}'..."
-                    executeAdbCommand "${adb_device_id}" "pull" "${decrypted_device_file}" "${backup_directory}/${decrypted_device_file}"
+                    outputCurrentStep "Saving file or directory: '${decrypted_device_file}' to '${backup_directory}/${decrypted_device_file}'..." "normal"
+                    executeAdbCommand "${adb_device_id}" "pull" "-a" "${decrypted_device_file}" "${backup_directory}/${decrypted_device_file}"
                 else
                     outputWarningError "Could not find file or directory on device: '${decrypted_device_file}'." "error"
                     kill -s SIGTERM "${SCRIPT_PID}"
@@ -412,8 +435,8 @@ saveSystemInformation()
                 do
                     if deviceFileDirectoryExists "${device_file}"
                     then
-                        outputCurrentStep "Saving file: '${device_file}' to '${backup_directory}/${device_file}'..."
-                        executeAdbCommand "${adb_device_id}" "pull" "${device_file}" "${backup_directory}/${device_file}"
+                        outputCurrentStep "Saving file: '${device_file}' to '${backup_directory}/${device_file}'..." "normal"
+                        executeAdbCommand "${adb_device_id}" "pull" "-a" "${device_file}" "${backup_directory}/${device_file}"
                     else
                         outputWarningError "Could not find file on device: '${device_file}'." "error"
                         kill -s SIGTERM "${SCRIPT_PID}"
@@ -424,7 +447,7 @@ saveSystemInformation()
                 kill -s SIGTERM "${SCRIPT_PID}"
             fi
 
-            outputCurrentStep "Saving partition labels: from '${partition_label_directory}' to '${partition_label_file}'..."
+            outputCurrentStep "Saving partition labels: from '${partition_label_directory}' to '${partition_label_file}'..." "normal"
             if deviceFileDirectoryExists "${partition_label_directory}"
             then
                 executeAdbCommand "${adb_device_id}" "shell" "ls -l '${partition_label_directory}'" > "${partition_label_file}"
@@ -449,25 +472,35 @@ rebootDevice()
 
     case "${target_boot_mode}" in
         "recovery")
-            outputCurrentStep "Rebooting device to: '${target_boot_mode} mode'..."
+            outputCurrentStep "Rebooting device to: '${target_boot_mode} mode'..." "warning"
+
             executeAdbCommand "${adb_device_id}" "reboot" "${target_boot_mode}"
-            outputNewline
+
+            outputCurrentStep "" "warning"
+
+            outputCurrentStep "Waiting for device to boot to: '${target_boot_mode} mode'. Please enable 'ADB'..." "warning"
+
+            # check, if device is booted in target boot mode
+            while ! checkDeviceConnection "recovery" "disable_output"
+            do
+                /bin/sleep 2s
+            done
+
+            outputCurrentStep "" "warning"
+            ;;
+
+        "device")
+            outputCurrentStep "Rebooting device to: '${target_boot_mode} mode'..." "warning"
+
+            executeAdbCommand "${adb_device_id}" "reboot" "${target_boot_mode}"
+
+            outputCurrentStep "" "warning"
             ;;
 
         *)
             outputWarningError "${function_name}: Wrong argument '${target_boot_mode}': Must be 'recovery'." "error"
             kill -s SIGTERM "${SCRIPT_PID}"
     esac
-
-    outputCurrentStep "Waiting for device to boot to: '${target_boot_mode} mode'. Please enable 'ADB'..."
-
-    # check, if device is booted in target boot mode
-    while ! checkDeviceConnection "recovery" "disable_output"
-    do
-        /bin/sleep 2s
-    done
-
-    outputNewline
 }
 
 savePartitionsAsImages()
@@ -483,12 +516,14 @@ savePartitionsAsImages()
         device_partition_file="${block_device_directory}/${partition_name}"
         image_file="${backup_directory}/${block_device_directory}/${partition_name}.img"
 
-        outputCurrentStep "Saving block device file: '${device_partition_file}' to '${image_file}'..."
+        outputCurrentStep "Saving block device file: '${device_partition_file}' to '${image_file}'..." "normal"
         # "adb pull" is much faster than "adb shell 'cat [...]'"
-        executeAdbCommand "${adb_device_id}" "pull" "${device_partition_file}" "${image_file}"
+        executeAdbCommand "${adb_device_id}" "pull" "-a" "${device_partition_file}" "${image_file}"
     done <<< "${partition_name_list}"
 
     outputNewline
+    outputCurrentStep "The Android device can now be safely disconnected..." "warning"
+    outputCurrentStep "" "warning"
 }
 
 archiveImages()
@@ -503,7 +538,7 @@ archiveImages()
         image_file="${backup_directory}/${block_device_directory}/${partition_name}.img"
         compressed_image_file="${image_file}.xz"
 
-        outputCurrentStep "Compressing image file: '${image_file}' to '${compressed_image_file}'..."
+        outputCurrentStep "Compressing image file: '${image_file}' to '${compressed_image_file}'..." "normal"
         executeArchiveCommand "${image_file}"
     done <<< "${partition_name_list}"
 
@@ -523,7 +558,7 @@ verifyArchiveIntegrity()
         compressed_image_file_array+=("${image_file}.xz")
     done <<< "${partition_name_list}"
 
-    outputCurrentStep "Verifying archive integrity of: '${compressed_image_file_array[@]}'..."
+    outputCurrentStep "Verifying archive integrity of: '${compressed_image_file_array[@]}'..." "normal"
     executeArchiveVerifyCommand "${compressed_image_file_array[@]}"
     outputNewline
 }
@@ -543,7 +578,7 @@ generateChecksums()
         checksum_file_array+=("${image_file}.xz.b2")
     done <<< "${partition_name_list}"
 
-    outputCurrentStep "Generating BLAKE2 checksum files: '${checksum_file_array[@]}'...\e[0m"
+    outputCurrentStep "Generating BLAKE2 checksum files: '${checksum_file_array[@]}'...\e[0m" "normal"
     executeChecksumCommand "${compressed_image_file_array[@]}"
     outputNewline
 }
@@ -563,7 +598,7 @@ verifyArchiveChecksums()
         checksum_file_array+=("${compressed_image_file}.b2")
     done <<< "${partition_name_list}"
 
-    outputCurrentStep "Verifying archive checksum using: '${checksum_file_array[@]}'..."
+    outputCurrentStep "Verifying archive checksum using: '${checksum_file_array[@]}'..." "normal"
     executeChecksumVerifyCommand "${checksum_file_array[@]}"
 }
 
@@ -581,6 +616,8 @@ main()
     saveSystemInformation "recovery"
 
     savePartitionsAsImages
+
+    rebootDevice "device"
 
     archiveImages
 
