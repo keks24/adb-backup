@@ -186,7 +186,7 @@ writeLogFile()
             ;;
 
         *)
-            outputWarningError "${function_name}: Wrong argument '${log_file}': Must be either 'log' or 'error'." "error"
+            outputWarningError "${function_name}: Wrong argument '${log_type}': Must be either 'log' or 'error'." "error"
             kill -s SIGTERM "${SCRIPT_PID}"
     esac
 }
