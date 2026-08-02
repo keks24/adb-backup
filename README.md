@@ -251,20 +251,19 @@ $ LS_COLORS="" tree -FC "./2025-06-14T19-36-29+0200_backup/"
 [...]
 ```
 
-The backup process is divided in `ten steps`:
+The backup process is divided in `eleven steps`:
 
 1. Save `decrypted files and directories`, which are defined in the variable `decrypted_files_array`.
-2. Reboot the device to `recovery mode`.
+2. Reboot the Android device to `recovery mode`.
 3. Manually enable `ADB` in `recovery mode`.
 4. Save `system information`, which are defined in the variable `system_information_array`.
 5. Save `partition labels` from the directory `/dev/block/by-name/`.
 6. Save `block device files` as `image files`.
-7. Compress saved `image files` via `parallelised xz` (`pixz`) with highest compression level (`9`), using `all processor cores`.
-8. Verify archive integrity in a `parallelised way` via `xz` and `xargs`.
-9. Generate `BLAKE2` checksum files in a `parallelised way` for `each archive file` via `b2sum` and `xargs`.
-10. Verify `BLAKE2` checksum files in a `parallelised way` for `each archive file` via `b2sum` and `xargs`.
-
-Once the `image files` are being `compressed` at `step seven`, the `Android device` can `safely` be disconnected.
+7. Reboot the Android device to `device mode`.
+8. Compress saved `image files` via `parallelised xz` (`pixz`) with highest compression level (`9`), using `all processor cores`.
+9. Verify archive integrity in a `parallelised way` via `xz` and `xargs`.
+10. Generate `BLAKE2` checksum files in a `parallelised way` for `each archive file` via `b2sum` and `xargs`.
+11. Verify `BLAKE2` checksum files in a `parallelised way` for `each archive file` via `b2sum` and `xargs`.
 
 # Verifying archive and file integrity
 The following commands can be used to `verify` the `archive` and `file` integrity manually:
