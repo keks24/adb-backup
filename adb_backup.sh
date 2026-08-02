@@ -154,7 +154,6 @@ outputWarningError()
                 # no coloured output
                 echo -e "${date_time_format@P}: ${adb_device_id}: ${message}"
             } > >(writeLogFile "error")
-            ;;
     esac
 }
 
