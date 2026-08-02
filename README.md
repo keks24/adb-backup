@@ -251,8 +251,7 @@ $ LS_COLORS="" tree -FC "./2025-06-14T19-36-29+0200_backup/"
 [...]
 ```
 
-The backup process is divided in `eleven steps`:
-
+The backup process consists of the following steps:
 1. Save `decrypted files and directories`, which are defined in the variable `decrypted_files_array`.
 2. Reboot the Android device to `recovery mode`.
 3. Manually enable `ADB` in `recovery mode`.
