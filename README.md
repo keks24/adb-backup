@@ -289,7 +289,7 @@ $ find \
 
 # Known issues
 ## Automatic backup rotation
-**Automatic backup rotation is not implemented by design!!**
+Automatic backup rotation is not implemented by design!
 
 ## `ADB` progress logging
 Progress messages of `adb` are redirected to the standard I/O stream `stdout`, instead of the default `stderr`. This will also cause error messages to be written to the `stdout` log file!
