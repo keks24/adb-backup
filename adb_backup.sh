@@ -328,7 +328,7 @@ executeAdbCommand()
     local third_parameter="${5}"
 
     {
-        # TODO: exit on error here
+        # TODO: let "adb" exit on error immediately.
         /usr/bin/adb \
             -s "${device_id}" \
             "${command_type}" \
