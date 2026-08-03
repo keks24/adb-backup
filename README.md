@@ -3,9 +3,7 @@
 
 # Prerequisites
 * `Knowledge` about [`Extended Regular Expressions`](https://en.wikibooks.org/wiki/Regular_Expressions/POSIX-Extended_Regular_Expressions).
-
 * `Advanced knowledge` about the mechanics of `Linux`.
-
 * The following packages are installed:
 ```no-highlight
 adb
@@ -25,11 +23,8 @@ xz
 ```
 
 * Free space of at least `2` times the `memory capactiy` of the device.
-
 * The `Android device` is connected via `USB`.
-
 * The `Android device` was `unlocked` at least once, so the partitions are decrypted.
-
 * The `Android device` is booted in `device mode` and has `ADB enabled` (`USB debugging` in `Developer options`).
 ```bash
 $ adb devices -l
