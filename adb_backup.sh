@@ -627,14 +627,16 @@ main()
 
     archiveImages
 
-    # necessary, if the backup is transferred via the network
+    # TODO: add switch in configuration file (default on). add hint, that this
+    #       is preferred, if the backup is transferred via the network.
     verifyArchiveIntegrity
 
     generateChecksums
 
-    # TODO: generate "checksums.b2" for all files in "/storage" here.
+    # TODO: generate "checksums.b2" for "${system_information_array[@]}" and "${decrypted_files_array[@]}" here.
 
-    # necessary, if the backup is transferred via the network
+    # TODO: add switch in configuration file (default on). add hint, that this
+    #       is preferred, if the backup is transferred via the network.
     verifyArchiveChecksums
 }
 
