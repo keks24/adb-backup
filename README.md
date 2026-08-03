@@ -259,6 +259,8 @@ The backup process consists of the following steps:
 10. Generate `BLAKE2` checksum files in a `parallelised way` for `each archive file` via `b2sum` and `xargs`.
 11. Verify `BLAKE2` checksum files in a `parallelised way` for `each archive file` via `b2sum` and `xargs`.
 
+**Hint: The backup directories are not rotated automatically!!**
+
 # Verifying archive and file integrity
 The following commands can be used to `verify` the `archive` and `file` integrity manually:
 ```bash
