@@ -289,7 +289,7 @@ $ find \
 
 # Known issues
 ## Interrupting backup processes
-The entire backup process **should not be interrupted!** Doing so will **corrupt** the current backup and the entire process **must be restarted again!**
+The entire backup process **should not be interrupted** and every step **must complete successfully!** Interrupting the process via `CTRL+C` (`SIGINT, 2`) or any other termination signals will **corrupt** the current backup and the entire process **must be restarted!**
 
 There is **no implementation** to resume an interrupted backup process!
 
