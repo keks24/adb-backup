@@ -288,11 +288,16 @@ $ find \
 ```
 
 # Known issues
-## Automatic backup rotation
-Automatic backup rotation is not implemented by design!
+## Interrupting backup processes
+The entire backup process **should not be interrupted!** Doing so will **corrupt** the current backup and the entire process **must be restarted again!**
 
-## `ADB` progress logging
-Progress messages of `adb` are redirected to the standard I/O stream `stdout`, instead of the default `stderr`. This will also cause error messages to be written to the `stdout` log file!
+There is **no implementation** to resume an interrupted backup process!
+
+## Rotating backups
+Automatic backup rotation is **not implemented** by design!
+
+## `ADB` progress logging to `stdout`
+Progress messages of `adb` are redirected to the standard I/O stream `stdout`, instead of the default `stderr`. This will also cause `error messages` to be written to the `stdout` log file!
 
 # Parameters
 There are `no parameters`, yet.
