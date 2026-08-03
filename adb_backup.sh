@@ -578,7 +578,7 @@ generateChecksums()
         checksum_file_array+=("${image_file}.xz.b2")
     done <<< "${partition_name_list}"
 
-    outputCurrentStep "Generating BLAKE2 checksum files: '${checksum_file_array[@]}'...\e[0m" "normal"
+    outputCurrentStep "Generating BLAKE2 checksum files: '${checksum_file_array[@]}'..." "normal"
     executeChecksumCommand "${compressed_image_file_array[@]}"
     outputNewline
 }
