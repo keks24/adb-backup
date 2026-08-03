@@ -338,7 +338,7 @@ executeAdbCommand()
     # redirect the output of "adb" to "stdout"; default is "stderr".
     # this will also cause error messages to be written to the "stdout"
     # log file.
-    } > >(writeLogFile "log") 2>&1
+    } > >(writeLogFile "log") 2> >(writeLogFile "log")
 }
 
 deviceFileDirectoryExists()
