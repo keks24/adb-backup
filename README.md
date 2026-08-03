@@ -78,7 +78,8 @@ The `Extended Regular Expression` for the variable `partition_regex` may need to
     * `/dev/block/sda1` to `/dev/block/sda999`
     * `/dev/block/sdb1` to `/dev/block/sdb999` and so on until
     * `/dev/block/sdz1` to `/dev/block/sdz999`
-    * `/dev/block/sdaa1` to `/dev/block/sdaa999` and so on until
+    * `/dev/block/sdaa1` to `/dev/block/sdaa999`
+    * `/dev/block/sdab1` to `/dev/block/sdab999` and so on until
     * `/dev/block/sdzz1` to `/dev/block/sdzz999`
 * `SD cards`
     * `/dev/block/mmcblk0p1` to `/dev/block/mmcblk0p999`
