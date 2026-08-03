@@ -562,7 +562,7 @@ verifyArchiveIntegrity()
         compressed_image_file_array+=("${image_file}.xz")
     done <<< "${partition_name_list}"
 
-    outputCurrentStep "Verifying archive integrity of: '${compressed_image_file_array[@]}'..." "normal"
+    outputCurrentStep "Verifying archive integrity of: '${compressed_image_file_array[*]}'..." "normal"
     executeArchiveVerifyCommand "${compressed_image_file_array[@]}"
     outputNewline
 }
@@ -583,7 +583,7 @@ generateChecksums()
         checksum_file_array+=("${image_file}.xz.b2")
     done <<< "${partition_name_list}"
 
-    outputCurrentStep "Generating BLAKE2 checksum files: '${checksum_file_array[@]}'..." "normal"
+    outputCurrentStep "Generating BLAKE2 checksum files: '${checksum_file_array[*]}'..." "normal"
     executeChecksumCommand "${compressed_image_file_array[@]}"
     outputNewline
 }
@@ -604,7 +604,7 @@ verifyArchiveChecksums()
         checksum_file_array+=("${compressed_image_file}.b2")
     done <<< "${partition_name_list}"
 
-    outputCurrentStep "Verifying archive checksum using: '${checksum_file_array[@]}'..." "normal"
+    outputCurrentStep "Verifying archive checksum using: '${checksum_file_array[*]}'..." "normal"
     executeChecksumVerifyCommand "${checksum_file_array[@]}"
 }
 
