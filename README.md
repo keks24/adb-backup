@@ -260,8 +260,6 @@ The backup process consists of the following steps:
 10. Generate `BLAKE2` checksum files in a `parallelised way` for `each archive file` via `b2sum` and `xargs`.
 11. Verify `BLAKE2` checksum files in a `parallelised way` for `each archive file` via `b2sum` and `xargs`.
 
-**Hint: The backup directories are not rotated automatically!!**
-
 # Verifying archive and file integrity
 The following commands can be used to `verify` the `archive` and `file` integrity manually:
 ```bash
@@ -288,6 +286,13 @@ $ find \
         --max-args="1" \
         b2sum --check --quiet
 ```
+
+# Known issues
+## Automatic backup rotation
+**Automatic backup rotation is not implemented by design!!**
+
+## `ADB` progress logging
+Progress messages of `adb` are redirected to the standard I/O stream `stdout`, instead of the default `stderr`. This will also cause error messages to be written to the `stdout` log file!
 
 # Parameters
 There are `no parameters`, yet.
