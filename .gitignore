@@ -1,4 +1,4 @@
 # ignore backup directories
-## due to git's limited pattern matching functionality, invalid dates will be
-## also included.
+## due to git's limited pattern matching functionality, invalid dates will also
+## be included.
 /????-??-??T??-??-??+????_backup
