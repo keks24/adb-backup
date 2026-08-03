@@ -229,6 +229,7 @@ outputCurrentStep()
     esac
 }
 
+# TODO: call "getPartitionList" once and save as global variable.
 getPartitionList()
 {
     local partition_file="${backup_directory}/${partition_table_file}"
@@ -505,6 +506,7 @@ rebootDevice()
 
 savePartitionsAsImages()
 {
+    # TODO: call "getPartitionList" once and save as global variable.
     local partition_name_list=$(getPartitionList)
     local partition_name
     local device_partition_file
@@ -528,6 +530,7 @@ savePartitionsAsImages()
 
 archiveImages()
 {
+    # TODO: call "getPartitionList" once and save as global variable.
     local partition_name_list=$(getPartitionList)
     local partition_name
     local image_file
@@ -547,6 +550,7 @@ archiveImages()
 
 verifyArchiveIntegrity()
 {
+    # TODO: call "getPartitionList" once and save as global variable.
     local partition_name_list=$(getPartitionList)
     local partition_name
     local image_file
@@ -565,6 +569,7 @@ verifyArchiveIntegrity()
 
 generateChecksums()
 {
+    # TODO: call "getPartitionList" once and save as global variable.
     local partition_name_list=$(getPartitionList)
     local partition_name
     local image_file
@@ -585,6 +590,7 @@ generateChecksums()
 
 verifyArchiveChecksums()
 {
+    # TODO: call "getPartitionList" once and save as global variable.
     local partition_name_list=$(getPartitionList)
     local partition_name
     local image_file
