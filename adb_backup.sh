@@ -145,7 +145,7 @@ outputWarningError()
 
         "error")
             {
-                echo -e "${date_time_format@P}: [${function_name}]: \e[01;31m${adb_device_id}: ${message}\e[0m" >&2
+                echo -e "${date_time_format@P}: \e[01;31m${adb_device_id}: [${function_name}]: ${message}\e[0m" >&2
                 # wait 1 ms for an ordered output, otherwise subshells may be
                 # executed in parallel.
                 /bin/sleep 0.001s
