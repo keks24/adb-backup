@@ -129,6 +129,7 @@ outputWarningError()
 {
     # every output of this function should be redirected to "stderr"!
     # the script should be terminated after calling this function!
+
     local function_name="${FUNCNAME[1]}"
     local message="${1}"
     local message_type="${2}"
@@ -208,6 +209,7 @@ outputCurrentStep()
 {
     # every output of this function should be redirected to "stdout"!
     # the script should continue after calling this function!
+
     local message="${1}"
     local message_type="${2}"
 
