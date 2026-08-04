@@ -160,7 +160,7 @@ outputWarningError()
 
 writeLogFile()
 {
-    local function_name="${0}"
+    local function_name="${FUNCNAME[0]}"
     local log_type="${1}"
 
     case "${log_type}" in
@@ -206,7 +206,7 @@ outputNewline()
 outputCurrentStep()
 {
     # every output of this function should be redirected to "stdout"!
-    local function_name="${0}"
+    local function_name="${FUNCNAME[0]}"
     local message="${1}"
     local message_type="${2}"
 
@@ -408,7 +408,7 @@ checkDeviceConnection()
 
 saveSystemInformation()
 {
-    local function_name="${0}"
+    local function_name="${FUNCNAME[0]}"
     local current_boot_mode="${1}"
     local device_file
     local decrypted_device_file
@@ -468,7 +468,7 @@ saveSystemInformation()
 
 rebootDevice()
 {
-    local function_name="${0}"
+    local function_name="${FUNCNAME[0]}"
     local target_boot_mode="${1}"
 
     case "${target_boot_mode}" in
