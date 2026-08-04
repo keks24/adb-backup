@@ -438,7 +438,7 @@ saveSystemInformation()
                 do
                     if deviceFileDirectoryExists "${device_file}"
                     then
-                        outputCurrentStep "Saving file: '${device_file}' to '${backup_directory}/${device_file}'..." "normal"
+                        outputCurrentStep "Saving file or directory: '${device_file}' to '${backup_directory}/${device_file}'..." "normal"
                         executeAdbCommand "${adb_device_id}" "pull" "-a" "${device_file}" "${backup_directory}/${device_file}"
                     else
                         outputWarningError "Could not find file on device: '${device_file}'." "error"
