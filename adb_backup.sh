@@ -128,6 +128,8 @@ available_processors=$(/usr/bin/nproc --all --ignore="${ignore_processor_count}"
 outputWarningError()
 {
     # every output of this function should be redirected to "stderr"!
+    # the script should be terminated after calling this function!
+    local function_name="${FUNCNAME[1]}"
     local message="${1}"
     local message_type="${2}"
 
@@ -143,7 +145,7 @@ outputWarningError()
 
         "error")
             {
-                echo -e "${date_time_format@P}: \e[01;31m${adb_device_id}: ${message}\e[0m" >&2
+                echo -e "${date_time_format@P}: [${function_name}]: \e[01;31m${adb_device_id}: ${message}\e[0m" >&2
                 # wait 1 ms for an ordered output, otherwise subshells may be
                 # executed in parallel.
                 /bin/sleep 0.001s
@@ -160,7 +162,6 @@ outputWarningError()
 
 writeLogFile()
 {
-    local function_name="${FUNCNAME[0]}"
     local log_type="${1}"
 
     case "${log_type}" in
@@ -187,7 +188,7 @@ writeLogFile()
             ;;
 
         *)
-            outputWarningError "${function_name}: Wrong argument '${log_type}': Must be either 'log' or 'error'." "error"
+            outputWarningError "Wrong argument '${log_type}': Must be either 'log' or 'error'." "error"
             kill -s SIGTERM "${SCRIPT_PID}"
     esac
 }
@@ -206,7 +207,7 @@ outputNewline()
 outputCurrentStep()
 {
     # every output of this function should be redirected to "stdout"!
-    local function_name="${FUNCNAME[0]}"
+    # the script should continue after calling this function!
     local message="${1}"
     local message_type="${2}"
 
@@ -224,7 +225,7 @@ outputCurrentStep()
         ;;
 
         *)
-            outputWarningError "${function_name}: Wrong argument '${message_type}': Must be either 'normal' or 'warning'." "error"
+            outputWarningError "Wrong argument '${message_type}': Must be either 'normal' or 'warning'." "error"
             kill -s SIGTERM "${SCRIPT_PID}"
     esac
 }
@@ -408,7 +409,6 @@ checkDeviceConnection()
 
 saveSystemInformation()
 {
-    local function_name="${FUNCNAME[0]}"
     local current_boot_mode="${1}"
     local device_file
     local decrypted_device_file
@@ -460,7 +460,7 @@ saveSystemInformation()
             ;;
 
         *)
-            outputWarningError "${function_name}: Wrong argument '${current_boot_mode}': Must be either 'device' or 'recovery'." "error"
+            outputWarningError "Wrong argument '${current_boot_mode}': Must be either 'device' or 'recovery'." "error"
             kill -s SIGTERM "${SCRIPT_PID}"
 
     esac
@@ -468,7 +468,6 @@ saveSystemInformation()
 
 rebootDevice()
 {
-    local function_name="${FUNCNAME[0]}"
     local target_boot_mode="${1}"
 
     case "${target_boot_mode}" in
@@ -499,7 +498,7 @@ rebootDevice()
             ;;
 
         *)
-            outputWarningError "${function_name}: Wrong argument '${target_boot_mode}': Must be 'recovery'." "error"
+            outputWarningError "Wrong argument '${target_boot_mode}': Must be 'recovery' or 'device'." "error"
             kill -s SIGTERM "${SCRIPT_PID}"
     esac
 }
