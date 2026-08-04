@@ -338,10 +338,10 @@ executeAdbCommand()
             "${first_parameter}" \
             "${second_parameter}" \
             "${third_parameter}"
-    # redirect the output of "adb" to "stdout"; default is "stderr".
+    # redirect the adb's progress output ("stderr") to "stdout".
     # this will also cause error messages to be written to the "stdout"
     # log file.
-    } > >(writeLogFile "log") 2> >(writeLogFile "log")
+    } > >(writeLogFile "log") 2>&1
 }
 
 deviceFileDirectoryExists()
