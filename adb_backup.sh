@@ -130,14 +130,14 @@ outputWarningError()
     # every output of this function should be redirected to "stderr"!
     # the script should be terminated after calling this function!
 
-    local function_name="${FUNCNAME[1]}"
+    local caller_function_name="${FUNCNAME[1]}"
     local message="${1}"
     local message_type="${2}"
 
     case "${message_type}" in
         "warning")
             {
-                echo -e "${date_time_format@P}: \e[01;33m${adb_device_id}: ${message}\e[0m" >&2
+                echo -e "${date_time_format@P}: \e[01;33m${adb_device_id}: [${caller_function_name}]: ${message}\e[0m" >&2
                 # wait 1 ms for an ordered output, otherwise subshells may be
                 # executed in parallel.
                 /bin/sleep 0.001s
@@ -146,7 +146,7 @@ outputWarningError()
 
         "error")
             {
-                echo -e "${date_time_format@P}: \e[01;31m${adb_device_id}: [${function_name}]: ${message}\e[0m" >&2
+                echo -e "${date_time_format@P}: \e[01;31m${adb_device_id}: [${caller_function_name}]: ${message}\e[0m" >&2
                 # wait 1 ms for an ordered output, otherwise subshells may be
                 # executed in parallel.
                 /bin/sleep 0.001s
