@@ -363,6 +363,7 @@ checkDeviceConnection()
     local boot_mode="${1}"
     local no_output="${2}"
     local device_regex="${adb_device_id} +?${boot_mode} ${transport_protocol}.*?${product_name} ${model_name} ${device_name}.*?$"
+    # "adb server" will be started here, if there is no "adb process".
     local adb_command_output=$(/usr/bin/adb devices -l)
 
     if ! /usr/bin/gawk \
