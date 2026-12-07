@@ -102,7 +102,7 @@ checkCommands()
 {
     local current_command
 
-    unalias "${command_array[*]##*/}" 2>/dev/null
+    unalias "${command_array[@]##*/}" 2>/dev/null || true
 
     {
         for current_command in "${command_array[@]}"
